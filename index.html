@@ -286,7 +286,7 @@ function rank(q){const ts=[...new Set(tok(q).map(stem))],r=new Map;if(!ts.length
  for(const i of [...r.keys()])if(!hit.every(h=>h.has(i)))r.delete(i);return r}
 function match(skip){const R=rank(S.q),o=P.filter(p=>(!R||R.has(p.i))&&(skip=='h'||!S.h||p.h.includes(S.h))&&(skip=='k'||!S.k||p.k==S.k)&&(skip=='y'||!S.y||p.y==S.y));if(R)o.sort((a,b)=>R.get(b.i)-R.get(a.i)||b.y-a.y);return[o,R]}
 const mk=s=>{const w=tok(S.q).map(stem).filter(x=>x.length>1);let h=E(s);if(w.length)h=h.replace(new RegExp('(^|[^A-Za-z0-9&#])('+w.map(x=>x.replace(/\+/g,'\\+')).join('|')+')([A-Za-z]*)','gi'),'$1<mark>$2$3</mark>');return h};
-const link=p=>p.d?(/^http/.test(p.d)?`<a href="${p.d}">${p.k==='b'?'View book':'Open source'}</a>`:`<a href="https://doi.org/${p.d}">Open paper (DOI)</a>`):`<a href="https://scholar.google.com/scholar?q=${encodeURIComponent('"'+p.t+'"')}">Search on Google Scholar</a>`;
+const link=p=>p.d?(/^http/.test(p.d)?`<a href="${p.d}">${p.k==='b'?'View book':'Open paper'}</a>`:`<a href="https://doi.org/${p.d}">Open paper (DOI)</a>`):`<a href="https://scholar.google.com/scholar?q=${encodeURIComponent('"'+p.t+'"')}">Search on Google Scholar</a>`;
 const YS=[];for(let y=Math.min(...P.map(p=>p.y)),z=Math.max(...P.map(p=>p.y));y<=z;y++)YS.push(y);
 $('y0').textContent=YS[0];$('y1').textContent=YS.at(-1);
 /* map: every paper is one dot. A paper in one theme sits around that theme; a paper in two sits on the link between them. */
