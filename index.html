@@ -65,25 +65,26 @@ header nav a:hover{color:var(--blue)}header nav a.on{border-color:var(--amber)}
 @media(max-width:480px){.who{grid-template-columns:112px minmax(0,1fr);gap:16px}.who img{width:112px}#top h1{font-size:36px}.map{height:440px}.map button{font-size:13px}.find input{padding:0 4px 0 9px}.find input::placeholder{font-size:14px}.find button{padding:0 14px}}
 </style>
 <style>
-#trailer{background:var(--navy);color:#fff;padding:0 0 6px}
+#trailer{background:var(--navy);color:#fff;padding:0 0 6px;transition:background-color .13s linear}#trailer.dark{background:#010307}
 #trailer .fr{width:min(100%,calc((100vh - 118px)*16/9));min-width:min(100%,560px);margin:auto}
-#trailer video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:var(--navy)}
+#trailer video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:transparent}
 #trailer .ct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 18px 8px}
 #trailer .ct button{min-height:44px;padding:8px 18px;border:1px solid var(--link);border-radius:8px;background:none;color:#fff;font-weight:500}
 #trailer .ct button:hover{border-color:#fff}
 #trailer+#top{border-top:1px solid var(--ruledeep)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
-<section id="trailer" class="deep" aria-label="Trailer"><div class="fr"><video id="trV" muted playsinline preload="metadata" poster="trailer.jpg" aria-describedby="trD"><source src="trailer-720.mp4" type="video/mp4" media="(max-width:700px)"><source src="trailer.mp4" type="video/mp4"></video></div>
+<section id="trailer" class="deep" aria-label="Trailer"><div class="fr"><video id="trV" muted playsinline preload="metadata" poster="trailer-film.jpg" aria-describedby="trD"><source src="trailer-film-720.mp4" type="video/mp4" media="(max-width:700px)"><source src="trailer-film.mp4" type="video/mp4"></video></div>
 <div class="ct"><button type="button" id="trS">Play with sound</button><button type="button" id="trP">Play</button></div>
-<p class="vh" id="trD">A 44-second animated trailer with music and no speech. 140 dots, one for each publication since 2002, form a chart, a magnifying glass, a page of text and a shield, then a map from Bangi to Glasgow, Nomi in Japan and back, 57 postgraduate students, and finally a portrait of Masnizah Mohd.</p></section>
+<p class="vh" id="trD">A 34-second cinematic trailer with music and no speech. On screen: 1999, IT graduate, Bangi. About 10,700 km. Glasgow, PhD, 2010. Japan, postdoc, 2014. She came back to this: phishing, cyberbullying, romance scams, fake news. Studies. Detects. Teaches, teaching award, 2024. 20 years of service. 2026, Malaysia Cyber Security Strategy, contributor. Masnizah Mohd, Associate Professor, UKM, Deputy Director, DigitalUKM.</p></section>
 <script>
-(()=>{const v=document.getElementById('trV'),s=document.getElementById('trS'),p=document.getElementById('trP');let away=false;
+(()=>{const v=document.getElementById('trV'),s=document.getElementById('trS'),p=document.getElementById('trP');let away=false;const box=document.getElementById('trailer');
+const tint=()=>{box.classList.toggle('dark',v.readyState>1&&v.currentTime<29.98&&(v.currentTime>0||!v.paused));if(!v.paused&&!v.ended)requestAnimationFrame(tint)};
 const lab=()=>{p.textContent=v.ended?'Replay':v.paused?'Play':'Pause';s.textContent=v.muted?'Play with sound':'Sound off'};
 const go=()=>v.play().catch(lab);
 s.onclick=()=>{if(v.muted){v.muted=false;v.currentTime=0;go()}else v.muted=true;lab()};
 p.onclick=()=>{if(v.paused)go();else v.pause()};
-for(const e of['play','pause','ended','volumechange'])v.addEventListener(e,lab);
+for(const e of['play','pause','ended','volumechange'])v.addEventListener(e,()=>{lab();tint()});v.addEventListener('seeked',tint);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)go();
 new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused){away=true;v.pause()}else if(e.isIntersecting&&away){away=false;go()}},{threshold:.15}).observe(v);lab()})();
 </script>
