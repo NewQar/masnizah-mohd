@@ -20,6 +20,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .chip{min-height:44px;padding:8px 15px;border:1px solid var(--rule);border-radius:22px;background:#fff}.deep :focus-visible{outline-color:var(--gold)}.chip:hover{border-color:var(--blue)}.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.soft{color:var(--soft)}.lead{font-size:18px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>
+.sub{font-size:clamp(23px,2.4vw,28px);line-height:1.2;margin:0 0 14px}.sub.first{margin-top:22px}#news,#projects,#courses,#recognition{margin-top:clamp(44px,5vw,64px)}#supervision{margin-top:26px}#partners .ed{margin-top:26px}@media(max-width:480px){header .in{padding-inline:8px}header nav{margin:0 auto}header nav a{font-size:13.5px;padding-inline:5px}header nav a:last-child{display:none}}
+[id=news],[id=projects],[id=courses],[id=supervision],[id=partners],[id=recognition]{scroll-margin-top:80px}
+#courses .course{margin-top:18px}#courses h4{margin:0 0 12px;font:600 18px Literata,serif;color:var(--sky)}#courses details,#courses .pl{border-color:var(--ruledeep)}#courses summary::marker{color:var(--sky)}#courses details p{color:#cfe0f3}
+@media(max-width:420px){header nav a{font-size:15px;padding-inline:9px}}
 </style></head><body>
 <style>
 header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--rule)}
@@ -30,7 +35,7 @@ header nav a{flex:none;padding:15px 11px 12px;color:var(--ink);text-decoration:n
 header nav a:hover{color:var(--blue)}header nav a.on{border-color:var(--amber)}
 @media(max-width:760px){header .in{gap:14px}header b{display:none}header nav{margin:0 -8px}}
 </style>
-<header><div class="in"><b>Masnizah Mohd</b><nav aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#supervision">Supervision</a><a href="#teaching">Teaching</a><a href="#partners">Partnerships</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="in"><b>Masnizah Mohd</b><nav aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#engagement">Engagement</a><a href="#contact">Contact</a></nav></div></header>
 <main>
 <style>
 #top{padding-block:clamp(24px,3vw,40px)}
@@ -78,13 +83,13 @@ header nav a:hover{color:var(--blue)}header nav a.on{border-color:var(--amber)}
 #path li:not(:last-child)::after{content:"";position:absolute;left:123px;top:22px;bottom:-4px;width:2px;background:var(--rule)}
 .links{display:flex;flex-wrap:wrap;gap:6px 20px}.links a{padding:6px 0}
 </style>
-<section class="band" id="about"><div class="in two"><div><h2>About</h2>
+<section class="band" id="about"><div class="in"><div class="two"><div><h2>About</h2>
 <p class="lead">I am an Associate Professor at the Faculty of Information Science and Technology (FTSM), Universiti Kebangsaan Malaysia, based in the Center for Cyber Security.</p>
 <p>My main interests are Information Retrieval, Natural Language Processing and Cyber Intelligence, with a particular focus on user interaction, named entity recognition, user tasks and evaluation. I like to see research applied to real problems, especially those that involve how people look for, judge and trust information.</p>
 <p>I completed my PhD at the University of Strathclyde under the supervision of <a href="https://search.usi.ch/en/people/4f0dd874bbd63c00938825fae1843200/crestani-fabio">Prof. Fabio Crestani</a> and <a href="https://www.strath.ac.uk/staff/ruthvenianprof/">Prof. Ian Ruthven</a>. I later joined the <a href="https://jaist.ac.jp/english/laboratory/ts/shirai.html">Shirai Laboratory</a> at JAIST, Japan, as a postdoctoral researcher, and spent my sabbatical with the Analytics team at <a href="https://invokeisdata.com/">INVOKE</a>.</p>
 <p>I have also served as secretariat for the Information Retrieval and Knowledge Management Society (<a href="http://pecamp.org/main/">PECAMP</a>) and Cyber Security Academia Malaysia (<a href="https://www.ukm.my/csam/">CSAM</a>).</p>
 <div class="links"><a href="https://ukmsarjana.ukm.my/main/lihat_profil/SzAxMTQ1Ng==">UKM Sarjana profile</a><a href="https://orcid.org/0000-0001-8908-8755">ORCID</a><a href="https://dblp.org/pid/62/3687.html">DBLP</a></div>
-</div><div><h3 style="margin-bottom:14px">Career and education</h3><ul class="path" id="path"></ul></div></div></section>
+</div><div><h3 style="margin-bottom:14px">Career and education</h3><ul class="path" id="path"></ul></div></div><div id="news"><h3 class="sub">Recent highlights</h3><ul class="news" id="newsL"></ul></div></div></section>
 
 <style>
 #research h2{margin-bottom:10px}
@@ -96,8 +101,8 @@ header nav a:hover{color:var(--blue)}header nav a.on{border-color:var(--amber)}
 .news{margin-top:26px}.news li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:15px 0;border-top:1px solid var(--rule)}.news time{font-weight:600;color:var(--blue)}
 @media(max-width:480px){.news li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
-<section class="band tint" id="research"><div class="in"><h2>Research themes</h2><p>Bars show publications per year, <span id="y0">2009</span> to <span id="y1">2026</span>. A paper can belong to more than one theme. Choose a theme to read its papers.</p><div class="themes" id="themes"></div></div></section>
-<section class="band" id="news"><div class="in"><h2>Recent highlights</h2><ul class="news" id="newsL"></ul></div></section>
+<section class="band tint" id="research"><div class="in"><h2>Research</h2><h3 class="sub first">Themes</h3><p>Bars show publications per year, <span id="y0">2009</span> to <span id="y1">2026</span>. A paper can belong to more than one theme. Choose a theme to read its papers.</p><div class="themes" id="themes"></div><div id="projects"><div class="head"><h3 class="sub">Projects</h3><div class="chips" id="projChips" role="group" aria-label="Project filter"></div></div><ul class="rows" id="projL"></ul></div></div></section>
+
 
 <style>
 #publications h2{margin-bottom:10px}
@@ -116,7 +121,7 @@ header nav a:hover{color:var(--blue)}header nav a.on{border-color:var(--amber)}
 @media(max-width:760px){.pub{grid-template-columns:52px minmax(0,1fr);gap:4px 12px}.pub aside{grid-column:2}}
 .more{margin:24px auto 0;display:block}
 </style>
-<section class="band tint" id="publications"><div class="in"><h2>Publications</h2><p id="pubIntro"></p>
+<section class="band" id="publications"><div class="in"><h2>Publications</h2><p id="pubIntro"></p>
 <div class="tool"><form class="find" id="pubForm" role="search"><input id="pubQ" type="search" placeholder="Search titles, co-authors and journals" aria-label="Search titles, co-authors and journals" autocomplete="off"><button>Search</button></form>
 <div class="chips" id="themeChips" role="group" aria-label="Theme"></div><div class="chips" id="typeChips" role="group" aria-label="Type"></div></div>
 <div class="years" id="years" role="group" aria-label="Filter by year"></div>
@@ -128,7 +133,7 @@ header nav a:hover{color:var(--blue)}header nav a.on{border-color:var(--amber)}
 .rows li{display:grid;grid-template-columns:minmax(0,1fr) 200px 130px;gap:6px 24px;padding:15px 0;border-top:1px solid var(--rule)}.rows b{font-weight:600}.rows em{color:var(--soft);font-size:15px;display:block;font-style:normal}.rows span{color:var(--soft);font-size:15px}.rows .lead2{color:var(--navy);font-weight:600}.rows time{font-size:15px;color:var(--blue);font-weight:600}.span{display:block;height:4px;border-radius:2px;background:var(--pale);margin-top:7px;position:relative}.span::before{content:"";position:absolute;inset:0 var(--r) 0 var(--l);min-width:4px;border-radius:2px;background:var(--blue)}
 @media(max-width:700px){.rows li{grid-template-columns:auto 1fr}.rows li>div{grid-column:1/-1}}
 </style>
-<section class="band" id="projects"><div class="in"><div class="head"><h2>Research projects</h2><div class="chips" id="projChips" role="group" aria-label="Project filter"></div></div><ul class="rows" id="projL"></ul></div></section>
+
 
 <style>
 .nums{display:flex;flex-wrap:wrap;gap:24px 64px;margin:6px 0 30px}.nums div{display:grid;grid-template-columns:auto auto;gap:8px 18px;align-items:center}.nums b{font:600 60px/1 Literata,serif}
@@ -137,31 +142,30 @@ header nav a:hover{color:var(--blue)}header nav a.on{border-color:var(--amber)}
 .stu{columns:2;column-gap:56px;margin-top:24px}.stu li{break-inside:avoid;padding:13px 0;border-top:1px solid var(--ruledeep)}.stu b{font-weight:600;display:block}.stu span{color:#cfe0f3;font-size:15px}@media(max-width:760px){.stu{columns:1}}
 .note{font-size:14.5px;color:#bcd3ec;margin-top:20px}
 </style>
-<section class="band deep" id="supervision"><div class="in"><div class="head"><h2>Supervision</h2><div class="chips" id="stuChips" role="group" aria-label="Level"></div></div>
+<section class="band deep" id="teaching"><div class="in"><h2>Teaching and supervision</h2><div id="supervision"><div class="head"><h3 class="sub">Supervision</h3><div class="chips" id="stuChips" role="group" aria-label="Level"></div></div>
 <div class="nums" id="nums"><div data-f="d"><b>31</b><span>doctoral students</span></div><div data-f="m"><b>26</b><span>master's students</span></div></div>
 <p class="lead">I welcome enquiries from prospective postgraduate students in information retrieval, language processing, misinformation and cyber security. Please write with your CV and a short research idea.</p>
-<ul class="stu" id="stu"></ul><p class="note">Past and present students with a registered thesis title. Titles are given in the language of the thesis.</p></div></section>
+<ul class="stu" id="stu"></ul><p class="note">Past and present students with a registered thesis title. Titles are given in the language of the thesis.</p></div><div id="courses"><h3 class="sub">Courses</h3><div class="course"><section><h4>Postgraduate</h4>
+<details open><summary>TTTX6134 Cyberlaw and Ethics</summary><p>Cybercrime, legal and digital-evidence issues, and how criminal behaviour evolves with technology. Students learn to recognise social engineering, reduce the risk of cyber threats, and plan computing activities that respect ethics, convention and law.</p></details>
+<div class="pl">TTTP6084 Information Retrieval</div></section>
+<section><h4>Undergraduate</h4><details open><summary>TTTP3053 Web Searching and Recommender Systems</summary><p>How web search engines locate relevant items and how recommender systems suggest items people are likely to want. About two-thirds of the course covers search engines and one-third recommender systems, with the principles they share.</p></details>
+<div class="pl">TTTP2433 Development of Search Engines</div><div class="pl">TTTP2663 Natural Language Processing</div><div class="pl">TTTM3923 Computer, Ethics and Social</div></section></div></div></div></section>
 
 <style>
 .course{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}@media(max-width:760px){.course{grid-template-columns:minmax(0,1fr)}}
 .course section>h3{color:var(--blue);margin-bottom:12px}details,.pl{border-top:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:28px}summary::marker{color:var(--blue)}details p{margin:10px 0 0;color:var(--soft)}.pl{font-weight:600}
 </style>
-<section class="band" id="teaching"><div class="in"><h2>Teaching</h2><div class="course"><section><h3>Postgraduate</h3>
-<details open><summary>TTTX6134 Cyberlaw and Ethics</summary><p>Cybercrime, legal and digital-evidence issues, and how criminal behaviour evolves with technology. Students learn to recognise social engineering, reduce the risk of cyber threats, and plan computing activities that respect ethics, convention and law.</p></details>
-<div class="pl">TTTP6084 Information Retrieval</div></section>
-<section><h3>Undergraduate</h3><details open><summary>TTTP3053 Web Searching and Recommender Systems</summary><p>How web search engines locate relevant items and how recommender systems suggest items people are likely to want. About two-thirds of the course covers search engines and one-third recommender systems, with the principles they share.</p></details>
-<div class="pl">TTTP2433 Development of Search Engines</div><div class="pl">TTTP2663 Natural Language Processing</div><div class="pl">TTTM3923 Computer, Ethics and Social</div></section></div></div></section>
+
 
 <style>
 .ed{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px;margin-top:14px}.ed li{border-top:2px solid var(--mid);padding:16px 0 24px;position:relative}.ed li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--tint)}.ed time{font:600 24px Literata,serif;color:var(--blue);display:block}
 .jl{margin-top:16px}.jl li{padding:10px 0;border-top:1px solid var(--rule)}
 </style>
-<section class="band tint" id="partners"><div class="in"><h2>Partnerships and community</h2>
-<div class="two" style="margin-top:22px"><div><h3>ASEAN Workshop on Information Science and Technology (AWIST)</h3><p style="margin-top:10px">A collaboration between <a href="https://www.ukm.my/">UKM</a>, the <a href="https://www.jaist.ac.jp/english/">Japan Advanced Institute of Science and Technology</a> (JAIST), <a href="https://www.uitm.edu.my/">Universiti Teknologi MARA</a> (UiTM) and <a href="https://unikom.ac.id/">Universitas Komputer Indonesia</a> (UNIKOM). It grew out of the UKM and JAIST memorandum of understanding signed in 2013. I served as JAIST Academic Collaboration Advisor from 2018 to 2026.</p></div>
-<div><h3>Reviewing and committees</h3><ul class="jl"><li><a href="https://www.sciencedirect.com/journal/information-processing-and-management">Information Processing &amp; Management</a>; <a href="https://www.sciencedirect.com/journal/knowledge-based-systems">Knowledge-Based Systems</a>; <a href="https://ejournal.um.edu.my/index.php/MJCS">Malaysian Journal of Computer Science</a>; <a href="https://ejournal.ukm.my/gema">GEMA Online Journal of Language Studies</a></li><li><a href="http://pecamp.org/main/">CAMP</a>, SIRKM, STAIR, AIRS 2014, ICEEI, IVIC 2011, ALR 13 and SIGIR (2008, 2010)</li><li>Associate Editor, <a href="https://www.ukm.my/apjitm/">Asia-Pacific Journal of Information Technology and Multimedia</a>, 2012 to 2014</li></ul></div></div>
-<ul class="ed" id="ed"></ul></div></section>
+<section class="band tint" id="engagement"><div class="in"><h2>Engagement</h2><div id="partners">
+<div style="margin-top:22px"><h3 class="sub">ASEAN Workshop on Information Science and Technology (AWIST)</h3><p style="margin-top:10px">A collaboration between <a href="https://www.ukm.my/">UKM</a>, the <a href="https://www.jaist.ac.jp/english/">Japan Advanced Institute of Science and Technology</a> (JAIST), <a href="https://www.uitm.edu.my/">Universiti Teknologi MARA</a> (UiTM) and <a href="https://unikom.ac.id/">Universitas Komputer Indonesia</a> (UNIKOM). It grew out of the UKM and JAIST memorandum of understanding signed in 2013. I served as JAIST Academic Collaboration Advisor from 2018 to 2026.</p></div>
+<ul class="ed" id="ed"></ul></div><div class="two" id="recognition"><div><h3 class="sub">Awards</h3><ul class="path" id="awards"></ul><h3 class="sub" style="margin-top:44px">Reviewing and committees</h3><ul class="jl"><li><a href="https://www.sciencedirect.com/journal/information-processing-and-management">Information Processing &amp; Management</a>; <a href="https://www.sciencedirect.com/journal/knowledge-based-systems">Knowledge-Based Systems</a>; <a href="https://ejournal.um.edu.my/index.php/MJCS">Malaysian Journal of Computer Science</a>; <a href="https://ejournal.ukm.my/gema">GEMA Online Journal of Language Studies</a></li><li><a href="http://pecamp.org/main/">CAMP</a>, SIRKM, STAIR, AIRS 2014, ICEEI, IVIC 2011, ALR 13 and SIGIR (2008, 2010)</li><li>Associate Editor, <a href="https://www.ukm.my/apjitm/">Asia-Pacific Journal of Information Technology and Multimedia</a>, 2012 to 2014</li></ul></div><div><h3 class="sub">In the media and public writing</h3><ul class="path" id="media"></ul></div></div></div></section>
 
-<section class="band" id="recognition"><div class="in two"><div><h2 style="margin-bottom:18px">Recognition</h2><ul class="path" id="awards"></ul></div><div><h3 style="margin:10px 0 14px">In the media and public writing</h3><ul class="path" id="media"></ul></div></div></section>
+
 
 <style>
 #contact .two{align-items:start}#contact dl{margin:0;display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px 18px}#contact dt{color:#bcd3ec}#contact dd{margin:0}#contact a:not(.btn){color:#fff}.mail{font:600 clamp(21px,3vw,32px)/1.2 Literata,serif;overflow-wrap:anywhere;margin:16px 0 20px}
@@ -219,6 +223,7 @@ const P=[
 [2021,"Saeed Amer Alameri, Masnizah Mohd","Comparison of Fake News Detection Using Machine Learning and Deep Learning Techniques","2021 3rd International Cyber Resilience Conference (CRC)","1–6","p",["mis"],0,"10.1109/crc50527.2021.9392458"],
 [2021,"Wan Noor Hamiza Wan Ali, Masnizah Mohd, Fariza Fauzi","Cyberbullying Predictive Model: Implementation of Machine Learning Approach","2021 Fifth International Conference on Information Retrieval and Knowledge Management (CAMP)","65–69","p",["nlp","soc"],0,"10.1109/camp51653.2021.9497932"],
 [2021,"Masnizah Mohd, Nazlena Mohamad Ali, Mohammad Rustom Al Nasar","User Aspects in Personal Information Management","Penerbit UKM","111 pages","b",["ir","hci"],0,"https://www.e-sentral.com/book/info/359445"],
+[2021,"Abdul Qudus Shafiin, Umi Asma' Mokhtar, Masnizah Mohd, Mohamad Shanudin Zakaria","Kesedaran Kebocoran Data dalam Kalangan Warga Siber Muda","In: Literasi dan Kewibawaan Maklumat Warga Siber, Penerbit UKM","105–128","c",["cyb"],0,"https://ilhambooks.com/literasi-kewibawaan-maklumat-warga-siber/"],
 [2020,"Mustafa Tareq, Elankovan A. Sundararajan, Masnizah Mohd, Nor Samsiah Sani","Online Clustering of Evolving Data Streams Using a Density Grid-Based Method","IEEE Access","166472–166490","j",["dat"],1,"10.1109/access.2020.3021684"],
 [2020,"Normaslina Jamil, Shahrul Azman Mohd Noah, Masnizah Mohd","Collaborative Item Recommendations Based on Friendship Strength in Social Network","International Journal of Machine Learning and Computing","437–443","j",["rec"],0,"10.18178/ijmlc.2020.10.3.954"],
 [2020,"Kamran Ali Memon, Sijjad Ali Khuhro, Nasrallah Pirzada, Muhammad Aamir Panhwar, Masnizah Mohd, Kamlesh Kumar Soothar, Noor Ul Ain","Analyzing Distributed Denial of Service Attacks in Cloud Computing Towards the Pakistan Information Technology Industry","Indian Journal of Science and Technology","2062–2072","j",["cyb"],0,"10.17485/ijst/v13i29.1040"],
@@ -229,8 +234,8 @@ const P=[
 [2019,"Azianura Hani Shaari, Mohammad Rahim Kamaluddin, Wan Fariza Paizi @ Fauzi, Masnizah Mohd","Online-Dating Romance Scam in Malaysia: An Analysis of Online Conversations Between Scammers and Victims","GEMA Online Journal of Language Studies","19(1), 97–115","j",["nlp","cyb"],0,"10.17576/gema-2019-1901-06"],
 [2019,"Nur Hilda Amira Abd Wahab, Masnizah Mohd, Ravie Chandren Muniyandi, Balaji Rajendran, Gopinath Palaniappan","Concordance and Term Frequency in Analyzing API Calls for Malware Behavior Detection","Journal of Computer Science","1307–1319","j",["nlp","cyb"],0,"10.3844/jcssp.2019.1307.1319"],
 [2019,"Mohammad Rustom Al Nasar, Masnizah Mohd, Nazlena Mohamad Ali","Factors in Personal Information Management Evaluation","Proceedings of the 6th International Visual Informatics Conference, IVIC 2019","523–536","p",["ir","hci"],0,"10.1007/978-3-030-34032-2_46"],
-[2019,"Masnizah Mohd, Wan Fariza Paizi @ Fauzi, Kok Ven Jyn","Elemen Kesedaran dalam Keselamatan Siber","In: Kesedaran Keselamatan Siber, Penerbit UKM","13–24","c",["cyb"],0,0],
-[2019,"Norhafizah Abu Bakar, Masnizah Mohd, Rossilawati Sulaiman, Mohd Syazwan Baharuddin","Prosedur Simulasi Pancingan Data Spesifik di Universiti Kebangsaan Malaysia","In: Kesedaran Keselamatan Siber, Penerbit UKM","72–89","c",["cyb"],0,0],
+[2019,"Masnizah Mohd, Wan Fariza Paizi @ Fauzi, Kok Ven Jyn","Elemen Kesedaran dalam Keselamatan Siber","In: Kesedaran Keselamatan Siber, Penerbit UKM","13–24","c",["cyb"],0,"https://ilhambooks.com/kesedaran-keselamatan-siber/"],
+[2019,"Norhafizah Abu Bakar, Masnizah Mohd, Rossilawati Sulaiman, Mohd Syazwan Baharuddin","Prosedur Simulasi Pancingan Data Spesifik di Universiti Kebangsaan Malaysia","In: Kesedaran Keselamatan Siber, Penerbit UKM","72–89","c",["cyb"],0,"https://ilhambooks.com/kesedaran-keselamatan-siber/"],
 [2019,"Masnizah Mohd, Wan Fariza Paizi @ Fauzi, Kok Ven Jyn (editors)","Kesedaran Keselamatan Siber","Penerbit UKM","115 pages","b",["cyb"],0,"https://ilhambooks.com/kesedaran-keselamatan-siber/"],
 [2018,"Masnizah Mohd, Wan Fariza Paizi @ Fauzi, Amri Jasin","Teknik Pengukuhan Perangkak Tumpuan melalui Modul Pengesan Bahasa bagi Capaian Web Bahasa Melayu","GEMA Online Journal of Language Studies","18(3)","j",["ir","nlp"],0,"10.17576/gema-2018-1803-10"],
 [2018,"Maan Tareq Abd, Masnizah Mohd","A Comparative Study of Word Representation Methods with Conditional Random Fields and Maximum Entropy Markov for Bio-Named Entity Recognition","Malaysian Journal of Computer Science","15–30","j",["nlp"],0,"10.22452/mjcs.sp2018no1.2"],
@@ -270,8 +275,8 @@ const P=[
 [2011,"Mohammad Rustom Al Nasar, Masnizah Mohd, Nazlena Mohamad Ali","Personal Information Management Systems and Interfaces: An Overview","2011 International Conference on Semantic Technology and Information Retrieval (STAIR), Putrajaya","197–202","p",["ir","hci"],0,"10.1109/stair.2011.5995788"],
 [2009,"Masnizah Mohd, Fabio Crestani, Ian Ruthven","Design of an Interface for Interactive Topic Detection and Tracking","Flexible Query Answering Systems (FQAS 2009), Lecture Notes in Computer Science","227–238","p",["ir","hci"],0,"10.1007/978-3-642-04957-6_20"]
 ].map((r,i)=>({i,y:r[0],a:r[1],t:r[2],v:r[3],p:r[4],k:r[5],h:r[6],s:r[7],d:r[8]}));
-const TH={ir:['Information retrieval','Search, query expansion and topic detection, from crime news to Arabic and Malay text.'],nlp:['Language processing','Named entities, sentiment, translation and Malay language corpora for large language models.'],cyb:['Cyber security','Phishing, scams, malware and maritime spoofing, and how organisations build awareness.'],hci:['Interaction and personal information','How people keep, re-find and explore information, and how interfaces help.'],soc:['Online safety and society','Cyberbullying, depression signals, social bias, trafficking and consumer justice online.'],mis:['Misinformation','Detecting fake news and tracking health misinformation in more than one language.'],dat:['Data and knowledge systems','Data streams, digital repositories, ontologies and e-learning models.'],rec:['Recommender systems','Trust, friendship and serendipity in what systems suggest.']};
-const SH={hci:'Interaction',soc:'Online safety',dat:'Data systems',rec:'Recommenders'};
+const TH={ir:['Information retrieval','Search, query expansion and topic detection, from crime news to Arabic and Malay text.'],nlp:['Social behavioural analytics','What text reveals about people: sentiment, named entities, authorship, translation and Malay language corpora.'],cyb:['Cyber security','Phishing, scams, malware and maritime spoofing, and how organisations build awareness.'],hci:['Interaction and personal information','How people keep, re-find and explore information, and how interfaces help.'],soc:['Online safety and society','Cyberbullying, depression signals, social bias, trafficking and consumer justice online.'],mis:['Misinformation','Detecting fake news and tracking health misinformation in more than one language.'],dat:['Data and knowledge systems','Data streams, digital repositories, ontologies and e-learning models.'],rec:['Recommender systems','Trust, friendship and serendipity in what systems suggest.']};
+const SH={nlp:'Social behavioural analytics',hci:'Interaction',soc:'Online safety',dat:'Data systems',rec:'Recommenders'};
 const K={j:'Journal articles',p:'Conference papers',c:'Book chapters',b:'Books'},K1={j:'Journal article',p:'Conference paper',c:'Book chapter',b:'Book'};
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const S={q:'',h:'',k:'',y:0,n:12,now:-1};
@@ -286,7 +291,7 @@ function rank(q){const ts=[...new Set(tok(q).map(stem))],r=new Map;if(!ts.length
  for(const i of [...r.keys()])if(!hit.every(h=>h.has(i)))r.delete(i);return r}
 function match(skip){const R=rank(S.q),o=P.filter(p=>(!R||R.has(p.i))&&(skip=='h'||!S.h||p.h.includes(S.h))&&(skip=='k'||!S.k||p.k==S.k)&&(skip=='y'||!S.y||p.y==S.y));if(R)o.sort((a,b)=>R.get(b.i)-R.get(a.i)||b.y-a.y);return[o,R]}
 const mk=s=>{const w=tok(S.q).map(stem).filter(x=>x.length>1);let h=E(s);if(w.length)h=h.replace(new RegExp('(^|[^A-Za-z0-9&#])('+w.map(x=>x.replace(/\+/g,'\\+')).join('|')+')([A-Za-z]*)','gi'),'$1<mark>$2$3</mark>');return h};
-const link=p=>p.d?(/^http/.test(p.d)?`<a href="${p.d}">${p.k==='b'?'View book':'Open paper'}</a>`:`<a href="https://doi.org/${p.d}">Open paper (DOI)</a>`):`<a href="https://scholar.google.com/scholar?q=${encodeURIComponent('"'+p.t+'"')}">Search on Google Scholar</a>`;
+const link=p=>p.d?(/^http/.test(p.d)?`<a href="${p.d}">${/[bc]/.test(p.k)?'View book':'Open paper'}</a>`:`<a href="https://doi.org/${p.d}">Open paper (DOI)</a>`):`<a href="https://scholar.google.com/scholar?q=${encodeURIComponent('"'+p.t+'"')}">Search on Google Scholar</a>`;
 const YS=[];for(let y=Math.min(...P.map(p=>p.y)),z=Math.max(...P.map(p=>p.y));y<=z;y++)YS.push(y);
 $('y0').textContent=YS[0];$('y1').textContent=YS.at(-1);
 /* map: every paper is one dot. A paper in one theme sits around that theme; a paper in two sits on the link between them. */
@@ -387,7 +392,7 @@ const TY=TK.map(h=>YS.map(y=>P.filter(p=>p.y==y&&p.h.includes(h)).length)),TM=Ma
 $('themes').innerHTML=TK.map((h,j)=>`<button type="button" data-h="${h}"><h3>${TH[h][0]}</h3><p>${TH[h][1]}</p><span class="bars" aria-hidden="true">${TY[j].map((n,i)=>`<span title="${YS[i]}: ${n}"><i style="height:${n/TM*100}%"></i></span>`).join('')}</span><small><span>${YS[0]}</span><b>${NT[h]} ${NT[h]==1?'publication':'publications'}</b><span>${YS.at(-1)}</span></small></button>`).join('');
 $('themes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set({q:'',h:b.dataset.h,k:'',y:0});go('publications')}});
 const row=(a)=>a.map(([y,b,s,u])=>`<li><time>${y}</time><div><b>${u?`<a href="${u}">${b}</a>`:b}</b>${s?`<span>${s}</span>`:''}</div></li>`).join('');
-$('path').innerHTML=row([['2025 to 2027','Head, Information Science Teaching Group','FTSM, UKM'],['2021','Sabbatical, Analytics','INVOKE Solutions Sdn Bhd, March to July'],['2014 to 2016','Postdoctoral researcher','Natural Language Processing laboratory, JAIST, Japan'],['2010','PhD, Computer and Information Sciences','University of Strathclyde, Glasgow, UK'],['2002','Master of Information Technology','Information Science, UKM'],['1999','Bachelor of Information Technology','Information Science, UKM']]);
+$('path').innerHTML=row([['Present','Deputy Director (Strategy and Applications)','DigitalUKM, UKM'],['2025 to 2027','Head, Information Science Teaching Group','FTSM, UKM'],['2021','Sabbatical, Analytics','INVOKE Solutions Sdn Bhd, March to July'],['2014 to 2016','Postdoctoral researcher','Natural Language Processing laboratory, JAIST, Japan'],['2010','PhD, Computer and Information Sciences','University of Strathclyde, Glasgow, UK'],['2002','Master of Information Technology','Information Science, UKM'],['1999','Bachelor of Information Technology','Information Science, UKM']]);
 $('newsL').innerHTML=[['Sep 2026','Taught in UKM’s professional certificate in modern policing, covering artificial intelligence and cyber security.'],['Apr 2026','Joined iWeldPrepVR, a virtual reality pre-welding system for technical and vocational learners.'],['2026','New review of transformer-based models for depression detection published in <i>Applied Sciences</i>, with Shiwen Zhou and Lailatul Qadri Zakaria.'],['2026','Two papers on building Malay language data for large language models presented at AAIML 2026.'],['2026','Two papers at CAMP 2026: multimodal misinformation detection, and just-in-time phishing training for small businesses.'],['2026','Contributed to the Malaysia Cyber Security Strategy 2025-2030.'],['2026','Recognised at the UKM Teaching and Learning Innovation Carnival (K-NOVASI).']].map(n=>`<li><time>${n[0]}</time><div>${n[1]}</div></li>`).join('');
 /* projects: title, gloss, role, start, end, level */
 const G=[["iWeldPrepVR: Sistem Pembelajaran Maya Imersif Pra-Kimpalan untuk Pemerkasaan Pelajar dan Komuniti TVET","Immersive virtual pre-welding training for TVET learners","Co-researcher","2026-04","2027-03","University"],["Model Intervensi Kawalan Penjaga Terhadap Aktiviti atas Talian yang Berisiko Melibatkan Kanak-kanak","Guardian intervention for children's risky online activity","Co-researcher","2025-12","2027-11","National"],["Lightweight Transformer Extended Bayesian Model for Efficient Malicious URL Detection in High-Performance Networks","","Mentor","2025-12","2027-11","University"],["Rangkaian Pengumpulan Data WaRISAN dan Penilaian Model","WaRISAN data collection network and model evaluation","Co-researcher","2025-07","2026-12","National"],["Model Perlindungan Siber E-dagang Selamat Berdasarkan Pemikiran Komputasional dan Pemikiran Tentangan","Safe e-commerce through computational and adversarial thinking","Co-researcher","2025-01","2027-01","National"],
