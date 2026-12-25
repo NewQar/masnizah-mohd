@@ -64,30 +64,6 @@ header nav a:hover{color:var(--blue)}header nav a.on{border-color:var(--amber)}
 @media(min-width:861px) and (max-height:700px){#top{padding-top:18px}.map{height:408px}}@media(max-width:860px){#top .in{grid-template-columns:minmax(0,1fr)}.map{height:460px}}
 @media(max-width:480px){.who{grid-template-columns:112px minmax(0,1fr);gap:16px}.who img{width:112px}#top h1{font-size:36px}.map{height:440px}.map button{font-size:13px}.find input{padding:0 4px 0 9px}.find input::placeholder{font-size:14px}.find button{padding:0 14px}}
 </style>
-<style>
-#trailer{background:var(--navy);color:#fff;padding:0 0 6px;transition:background-color .13s linear}#trailer.dark{background:#010307}
-#trailer .fr{width:min(100%,calc((100vh - 118px)*16/9));min-width:min(100%,560px);margin:auto}
-#trailer video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:transparent}
-#trailer .ct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 18px 8px}
-#trailer .ct button{min-height:44px;padding:8px 18px;border:1px solid var(--link);border-radius:8px;background:none;color:#fff;font-weight:500}
-#trailer .ct button:hover{border-color:#fff}
-#trailer+#top{border-top:1px solid var(--ruledeep)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-</style>
-<section id="trailer" class="deep" aria-label="Trailer"><div class="fr"><video id="trV" muted playsinline preload="metadata" poster="trailer-film.jpg" aria-describedby="trD"><source src="trailer-film-720.mp4" type="video/mp4" media="(max-width:700px)"><source src="trailer-film.mp4" type="video/mp4"></video></div>
-<div class="ct"><button type="button" id="trS">Play with sound</button><button type="button" id="trP">Play</button></div>
-<p class="vh" id="trD">A 34-second cinematic trailer with music and no speech. On screen: 1999, IT graduate, Bangi. About 10,700 km. Glasgow, PhD, 2010. Japan, postdoc, 2014. She came back to this: phishing, cyberbullying, romance scams, fake news. Studies. Detects. Teaches, teaching award, 2024. 20 years of service. 2026, Malaysia Cyber Security Strategy, contributor. Masnizah Mohd, Associate Professor, UKM, Deputy Director, DigitalUKM.</p></section>
-<script>
-(()=>{const v=document.getElementById('trV'),s=document.getElementById('trS'),p=document.getElementById('trP');let away=false;const box=document.getElementById('trailer');
-const tint=()=>{box.classList.toggle('dark',v.readyState>1&&v.currentTime<29.98&&(v.currentTime>0||!v.paused));if(!v.paused&&!v.ended)requestAnimationFrame(tint)};
-const lab=()=>{p.textContent=v.ended?'Replay':v.paused?'Play':'Pause';s.textContent=v.muted?'Play with sound':'Sound off'};
-const go=()=>v.play().catch(lab);
-s.onclick=()=>{if(v.muted){v.muted=false;v.currentTime=0;go()}else v.muted=true;lab()};
-p.onclick=()=>{if(v.paused)go();else v.pause()};
-for(const e of['play','pause','ended','volumechange'])v.addEventListener(e,()=>{lab();tint()});v.addEventListener('seeked',tint);
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)go();
-new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused){away=true;v.pause()}else if(e.isIntersecting&&away){away=false;go()}},{threshold:.15}).observe(v);lab()})();
-</script>
 <section class="band deep" id="top"><div class="in"><div>
 <div class="who"><img alt="Portrait of Masnizah Mohd" src="photo.jpg"><div><h1>Masnizah Mohd</h1><p>Associate Professor<br>Faculty of Information Science and Technology, Universiti Kebangsaan Malaysia</p></div></div>
 <p class="lead">I study how people find information, how machines read language, and how both can keep us safer online: from phishing and romance scams to fake news and cyberbullying.</p>
@@ -112,7 +88,7 @@ new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused){away=true;v.pa
 <p>I completed my PhD at the University of Strathclyde under the supervision of <a href="https://search.usi.ch/en/people/4f0dd874bbd63c00938825fae1843200/crestani-fabio">Prof. Fabio Crestani</a> and <a href="https://www.strath.ac.uk/staff/ruthvenianprof/">Prof. Ian Ruthven</a>. I later joined the <a href="https://jaist.ac.jp/english/laboratory/ts/shirai.html">Shirai Laboratory</a> at JAIST, Japan, as a postdoctoral researcher, and spent my sabbatical with the Analytics team at <a href="https://invokeisdata.com/">INVOKE</a>.</p>
 <p>I have also served as secretariat for the Information Retrieval and Knowledge Management Society (<a href="http://pecamp.org/main/">PECAMP</a>) and Cyber Security Academia Malaysia (<a href="https://www.ukm.my/csam/">CSAM</a>).</p>
 <div class="links"><a href="https://ukmsarjana.ukm.my/main/lihat_profil/SzAxMTQ1Ng==">UKM Sarjana profile</a><a href="https://orcid.org/0000-0001-8908-8755">ORCID</a><a href="https://dblp.org/pid/62/3687.html">DBLP</a></div>
-</div><div><h3 style="margin-bottom:14px">Career and education</h3><ul class="path" id="path"></ul></div></div><div id="news"><h3 class="sub">Recent highlights</h3><ul class="news" id="newsL"></ul></div></div></section>
+</div><div><h3 style="margin-bottom:14px">Career and education</h3><ul class="path" id="path"></ul></div></div></div></section>
 
 <style>
 #research h2{margin-bottom:10px}
@@ -458,7 +434,6 @@ $('themes').innerHTML=TK.map((h,j)=>`<button type="button" data-h="${h}"><h3>${T
 $('themes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set({q:'',h:b.dataset.h,k:'',y:0});go('publications')}});
 const row=(a)=>a.map(([y,b,s,u])=>`<li><time>${y}</time><div><b>${u?`<a href="${u}">${b}</a>`:b}</b>${s?`<span>${s}</span>`:''}</div></li>`).join('');
 $('path').innerHTML=row([['2026 to present','Deputy Director (Strategy and Applications)','Centre for Digital Technology (DigitalUKM), UKM, since 12 January 2026'],['2025 to 2027','Head, Information Science Teaching Group','FTSM, UKM'],['2021','Sabbatical, Analytics','INVOKE Solutions Sdn Bhd, March to July'],['2014 to 2016','Postdoctoral researcher','Natural Language Processing laboratory, JAIST, Japan'],['2010','PhD, Computer and Information Sciences','University of Strathclyde, Glasgow, UK'],['2002','Master of Information Technology','Information Science, UKM'],['1999','Bachelor of Information Technology','Information Science, UKM']]);
-$('newsL').innerHTML=[['Sep 2026','Taught in UKM’s professional certificate in modern policing, covering artificial intelligence and cyber security.'],['Apr 2026','Joined iWeldPrepVR, a virtual reality pre-welding system for technical and vocational learners.'],['2026','New review of transformer-based models for depression detection published in <i>Applied Sciences</i>, with Shiwen Zhou and Lailatul Qadri Zakaria.'],['2026','Two papers on building Malay language data for large language models presented at AAIML 2026.'],['2026','Two papers at CAMP 2026: multimodal misinformation detection, and just-in-time phishing training for small businesses.'],['2026','Contributed to the Malaysia Cyber Security Strategy 2025-2030.'],['2026','Recognised at the UKM Teaching and Learning Innovation Carnival (K-NOVASI).']].map(n=>`<li><time>${n[0]}</time><div>${n[1]}</div></li>`).join('');
 /* projects: title, gloss, role, start, end, level */
 const G=[["iWeldPrepVR: Sistem Pembelajaran Maya Imersif Pra-Kimpalan untuk Pemerkasaan Pelajar dan Komuniti TVET","Immersive virtual pre-welding training for TVET learners","Co-researcher","2026-04","2027-03","University"],["Model Intervensi Kawalan Penjaga Terhadap Aktiviti atas Talian yang Berisiko Melibatkan Kanak-kanak","Guardian intervention for children's risky online activity","Co-researcher","2025-12","2027-11","National"],["Lightweight Transformer Extended Bayesian Model for Efficient Malicious URL Detection in High-Performance Networks","","Mentor","2025-12","2027-11","University"],["Rangkaian Pengumpulan Data WaRISAN dan Penilaian Model","WaRISAN data collection network and model evaluation","Co-researcher","2025-07","2026-12","National"],["Model Perlindungan Siber E-dagang Selamat Berdasarkan Pemikiran Komputasional dan Pemikiran Tentangan","Safe e-commerce through computational and adversarial thinking","Co-researcher","2025-01","2027-01","National"],
 ["Weighted Graph Embedding Model based on PageRank for Abusive Language Detection in Online Social Networks","FRGS/1/2021/ICT02/UKM/02/1","Project leader","2021-09","2025-02","National"],["Sistem Pencadang Indigen berasaskan Semantik bagi Pencadangan Artikel Berita bersifat Serendipiti","Semantic recommender for serendipitous news","Project leader","2018-02","2021-01","University"],["Romance Scam Detection","GGP-2017-022","Project leader","2017-12","2020-03","University"],["A Framework for New Event Detection: Is This New Story?","","Project leader","2011-08","2013-05","University"],["Interactive Topic Detection and Tracking Interface","UKM-GGPM-ICT-109-2010","Project leader","2010-06","2012-06","University"],
